@@ -1,8 +1,20 @@
 # ClipOxide
 
+[![CI](https://github.com/devDocs404/ClipOxide/actions/workflows/ci.yml/badge.svg)](https://github.com/devDocs404/ClipOxide/actions/workflows/ci.yml)
+[![Release](https://github.com/devDocs404/ClipOxide/actions/workflows/release.yml/badge.svg)](https://github.com/devDocs404/ClipOxide/actions/workflows/release.yml)
+
 An ultra-fast, lightweight, native Windows 10/11 clipboard optimizer written in Rust — inspired by [Clop](https://lowtechguys.com/clop/).
 
 Take a screenshot with `Win + Shift + S` or `PrintScreen`, or copy a large block of text with `Ctrl + C`: **ClipOxide** intercepts the clipboard event natively with zero polling, optimizes the payload in the background, and updates the clipboard so `Ctrl + V` immediately pastes the smaller image or `@file` reference.
+
+---
+
+## Download
+
+Grab the latest standalone Windows executable directly from GitHub Releases (no installer or runtime required):
+
+- **Direct Download**: [`ClipOxide-windows-x86_64.exe`](https://github.com/devDocs404/ClipOxide/releases/latest/download/ClipOxide-windows-x86_64.exe)
+- **All Releases & Checksums**: [GitHub Releases](https://github.com/devDocs404/ClipOxide/releases/latest)
 
 ---
 
@@ -55,6 +67,13 @@ cargo clippy --all-targets
 cargo build --release
 ```
 The compiled standalone executable is written to `target\release\clipoxide.exe`.
+
+### Creating a New Automated Release
+Pushing any `v*` tag automatically runs tests, builds the release binary, generates a `.sha256` checksum, and publishes `ClipOxide-windows-x86_64.exe` to GitHub Releases:
+```powershell
+git tag v0.1.0
+git push origin v0.1.0
+```
 
 ---
 
